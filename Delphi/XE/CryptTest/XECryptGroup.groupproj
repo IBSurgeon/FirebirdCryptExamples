@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{B709FB67-D450-4EBF-B962-E512DD19B06E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="CryptTest.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="CryptXEv2\CryptXEv2.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="CryptTest">
+        <MSBuild Projects="CryptTest.dproj"/>
+    </Target>
+    <Target Name="CryptTest:Clean">
+        <MSBuild Projects="CryptTest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CryptTest:Make">
+        <MSBuild Projects="CryptTest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CryptXEv2">
+        <MSBuild Projects="CryptXEv2\CryptXEv2.dproj"/>
+    </Target>
+    <Target Name="CryptXEv2:Clean">
+        <MSBuild Projects="CryptXEv2\CryptXEv2.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CryptXEv2:Make">
+        <MSBuild Projects="CryptXEv2\CryptXEv2.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="CryptTest;CryptXEv2"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="CryptTest:Clean;CryptXEv2:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="CryptTest:Make;CryptXEv2:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
